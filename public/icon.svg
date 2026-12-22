@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="flame-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="inner-flame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <!-- Background with rounded edges -->
+  <rect width="512" height="512" rx="108" fill="url(#grad-bg)"/>
+  
+  <!-- Outer Red Accent Ring (Weishaupt red) -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#dc2626" stroke-width="14" stroke-dasharray="16 12"/>
+  
+  <!-- Flame Silhouette -->
+  <path d="M256 90 C290 170 360 210 360 295 C360 360 310 410 256 410 C202 410 152 360 152 295 C152 230 200 175 228 135 C232 180 250 205 264 215 C275 180 268 130 256 90 Z" fill="url(#flame-grad)"/>
+  
+  <!-- Core Blue / White Gas / Oil Ionization Flame -->
+  <path d="M256 270 C274 270 292 292 292 320 C292 344 275 365 256 365 C237 365 220 344 220 320 C220 295 240 282 256 270 Z" fill="url(#inner-flame)" opacity="0.95"/>
+
+  <!-- Diagnostic W wrench / symbol overlay -->
+  <rect x="238" y="380" width="36" height="8" rx="4" fill="#f8fafc"/>
+  <text x="256" y="455" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" fill="#f8fafc" text-anchor="middle" letter-spacing="4">W-DIAG</text>
+</svg>

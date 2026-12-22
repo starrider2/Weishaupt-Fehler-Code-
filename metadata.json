@@ -1,0 +1,6 @@
+{
+  "name": "Weishaupt Fehlercode-Finder",
+  "description": "Mobile Nachschlage-App für Weishaupt Brenner & Heizsysteme (W-FM, WTC, WL, WG, Purflam) mit Fehlercodes, Blinkcode-Decoder, Prüfanleitungen und Offline-Funktion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

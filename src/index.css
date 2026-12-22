@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Allow text selection in code inputs, notes and tables */
+  input, textarea, table, article p, pre, code {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}

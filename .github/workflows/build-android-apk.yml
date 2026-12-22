@@ -1,0 +1,80 @@
+name: Android APK erstellen
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Android Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Java 21 (Temurin) einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Abhängigkeiten installieren
+        run: npm install --no-audit --no-fund
+
+      - name: Web-App bauen
+        run: npm run build
+
+      - name: Capacitor Android-Projekt vorbereiten
+        run: |
+          npm install --no-save --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Weishaupt App-Icon einsetzen
+        run: |
+          if [ -f "public/pwa-192x192.png" ] && [ -f "public/pwa-512x512.png" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi; do
+              if [ -d "$dir" ]; then
+                rm -f "$dir/ic_launcher.webp" "$dir/ic_launcher_round.webp" "$dir/ic_launcher_foreground.webp"
+                rm -f "$dir/ic_launcher.png" "$dir/ic_launcher_round.png" "$dir/ic_launcher_foreground.png"
+                cp public/pwa-192x192.png "$dir/ic_launcher.png"
+                cp public/pwa-192x192.png "$dir/ic_launcher_round.png"
+                cp public/pwa-192x192.png "$dir/ic_launcher_foreground.png"
+              fi
+            done
+            if [ -d "android/app/src/main/res/mipmap-xxxhdpi" ]; then
+              rm -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp
+              rm -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+              cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+              cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+              cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+            fi
+          fi
+
+      - name: Gradle ausfuehrbar machen und APK bauen
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK als Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Weishaupt-Fehlercode-Finder-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
